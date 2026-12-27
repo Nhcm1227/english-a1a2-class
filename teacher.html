@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher tools</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="top"><div class="in"><b>🎓 Teacher tools</b><a href="index.html">Placement test</a><a href="lessons.html">Lessons</a></div></header>
+<main><section class="card"><h1>Giải mã kết quả học viên</h1>
+<p>Dán “mã kết quả” học viên gửi (mỗi mã một dòng) để xem điểm, trình độ và đáp án.</p>
+<textarea id="in" placeholder="Dán mã ở đây…"></textarea><p><button class="btn" id="go">Giải mã</button></p><div id="out"></div></section></main>
+<script src="js/common.js"></script><script>const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));</script>
+<script>
+$("#go").onclick=()=>{const out=$("#out");out.innerHTML="";
+$("#in").value.split(/\s+/).filter(Boolean).forEach(c=>{try{const d=b64dec(c);
+out.append(el("div",{class:"card",html:`<h3>${esc(d.n)} — <b>${esc(d.l)}</b> (${esc(d.s)}/${esc(d.m)})</h3><p>Liên hệ: ${esc(d.c||"-")} · ${esc(d.d)}</p><p>${Object.entries(d.sec).map(([k,v])=>esc(k+": "+v)).join(" · ")}</p><p class="hint">Đáp án: ${esc(d.a)}</p>`}));}
+catch(e){out.append(el("p",{class:"fb no"},"Mã không hợp lệ: "+c.slice(0,20)+"…"));}});};
+</script></body></html>

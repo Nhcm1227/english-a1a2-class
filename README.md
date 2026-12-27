@@ -1,0 +1,38 @@
+# Website dạy tiếng Anh A1–A2 cho học viên Trung Quốc
+
+Web tĩnh (HTML/CSS/JS thuần, không cần cài đặt hay build). Chạy trực tiếp trên GitHub Pages.
+
+## Có gì trong web?
+- **Trang chủ (`index.html`)**: bài thi đầu vào 30 câu (từ vựng, ngữ pháp, đọc, nghe), tự chấm điểm, gợi ý trình độ **Pre-A1 / A1 / A2**, gửi kết quả cho giáo viên.
+- **Bài học (`lessons.html`)**: 5 bài mẫu (Chào hỏi, Số & giờ, Sinh hoạt hằng ngày, Đồ ăn thức uống, Gia đình & bạn bè). Mỗi bài dài **90 phút** gồm 5 giai đoạn có đồng hồ đếm giờ: Khởi động 10' → Giới thiệu từ mới 20' → Luyện tập có kiểm soát 25' → Luyện nói 20' → Ôn tập & quiz 15'.
+- Thẻ từ vựng có phát âm, bài tập nối từ / trắc nghiệm / điền từ, ghi chú cho giáo viên (tick “Show teacher notes”).
+- **Công cụ giáo viên (`teacher.html`)**: dán “mã kết quả” của học viên để xem điểm chi tiết.
+- Giao diện tiếng Anh kèm chú thích tiếng Trung giản thể và pinyin, chữ lớn, dùng tốt trên điện thoại.
+
+## 1. Đưa lên GitHub Pages
+1. Tạo repo trên GitHub (Pages miễn phí yêu cầu repo **Public**), ví dụ `english-a1a2-class`.
+2. Tải toàn bộ thư mục này lên repo (nhánh `main`, các file nằm ở thư mục gốc, kể cả `.nojekyll`).
+3. Vào **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
+4. Sau 1–2 phút web chạy tại: `https://TEN-GITHUB.github.io/TEN-REPO/` (gửi link này cho học viên).
+
+## 2. Nhận kết quả bài thi (làm 1 lần)
+Học viên nhập tên → làm bài → bấm **Send result**. Kết quả gửi về email của bạn qua dịch vụ form miễn phí:
+1. Vào https://web3forms.com → nhập **email của bạn** → bạn nhận **Access Key** qua email.
+2. Mở file `js/config.js`, thay `PASTE_YOUR_ACCESS_KEY_HERE` bằng Access Key đó, lưu và commit.
+3. Tự làm thử 1 bài thi để kiểm tra email có về không.
+
+Lưu ý: Access Key của Web3Forms nằm trong mã công khai nhưng chỉ cho phép *gửi vào* email của bạn (không lộ email). Có thể dùng Formspree: đặt `FORM_ENDPOINT` thành link Formspree và để `FORM_ACCESS_KEY` là chuỗi rỗng `""`.
+
+**Dự phòng:** nếu chưa cấu hình hoặc mạng lỗi, học viên có thể **Copy code** / **Download** “mã kết quả” và gửi cho bạn qua WeChat/Zalo/email. Dán mã vào trang `teacher.html` để đọc kết quả.
+
+## 3. Sửa / thêm bài học
+- Bài học nằm trong `data/lessons-data.js`. Copy nguyên một khối `{ id: ..., ... }`, đổi `id`, tiêu đề, từ vựng (`vocab`: tiếng Anh, tiếng Trung, pinyin, ví dụ, emoji), hội thoại, câu trắc nghiệm (`mc`, `a` là số thứ tự đáp án đúng bắt đầu từ 0), câu điền từ (`fill`), hoạt động nói (`speaking`), câu nghe (`listen`). Bài mới tự xuất hiện trong danh sách.
+- Câu hỏi bài thi đầu vào: `data/test-data.js`. Mỗi câu có `sec` (phần), `lv` (độ khó), `o` (đáp án), `a` (đáp án đúng). Ngưỡng xếp loại (Pre-A1 dưới 10, A1 từ 10, A2 từ 20 trên 30 điểm) ở cuối file đó (`LEVELS`).
+- Thời gian mỗi giai đoạn: `js/lesson.js` (biến `STAGES`, mục `min`).
+- Giới hạn thời gian làm bài thi: `TEST_MINUTES` trong `js/config.js` (0 = không giới hạn).
+
+## 4. Gợi ý dạy hiệu quả
+- Cho học viên làm thi đầu vào **trước buổi 1**, xem trình độ rồi xếp nhóm.
+- Mỗi buổi chiếu màn hình bài học, bấm “Start” và theo đồng hồ; chuông nhắc khi hết giờ mỗi giai đoạn.
+- Phát âm dùng giọng đọc của trình duyệt (Chrome/Edge/Safari). Nếu không nghe thấy tiếng, kiểm tra âm lượng hoặc đổi trình duyệt.
+- Điểm quiz mỗi bài lưu trên máy của học viên (trình duyệt), không gửi về cho bạn.
