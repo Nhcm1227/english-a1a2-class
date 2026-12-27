@@ -15,15 +15,19 @@ Web tĩnh (HTML/CSS/JS thuần, không cần cài đặt hay build). Chạy tr�
 3. Vào **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
 4. Sau 1–2 phút web chạy tại: `https://TEN-GITHUB.github.io/TEN-REPO/` (gửi link này cho học viên).
 
-## 2. Nhận kết quả bài thi (làm 1 lần)
-Học viên nhập tên → làm bài → bấm **Send result**. Kết quả gửi về email của bạn qua dịch vụ form miễn phí:
-1. Vào https://web3forms.com → nhập **email của bạn** → bạn nhận **Access Key** qua email.
-2. Mở file `js/config.js`, thay `PASTE_YOUR_ACCESS_KEY_HERE` bằng Access Key đó, lưu và commit.
-3. Tự làm thử 1 bài thi để kiểm tra email có về không.
+## 2. Nhận kết quả vào Google Sheet (làm 1 lần)
+Mỗi học viên làm xong bấm **Send result** → một dòng mới (tên, liên hệ, trình độ, điểm từng phần, đáp án) xuất hiện trong Google Sheet của bạn.
+1. Tạo một Google Sheet mới (sheets.new).
+2. Menu **Extensions (Tiện ích mở rộng) → Apps Script**, xóa code mẫu, dán toàn bộ nội dung file `apps-script/Code.gs`, bấm Save.
+3. **Deploy → New deployment → loại Web app → Execute as: Me → Who has access: Anyone → Deploy**, cấp quyền khi Google hỏi.
+4. Copy **Web app URL** (dạng `https://script.google.com/macros/s/.../exec`), dán vào `SHEET_URL` trong `js/config.js`, commit.
+5. Tự làm thử 1 bài thi, kiểm tra Sheet có dòng mới.
 
-Lưu ý: Access Key của Web3Forms nằm trong mã công khai nhưng chỉ cho phép *gửi vào* email của bạn (không lộ email). Có thể dùng Formspree: đặt `FORM_ENDPOINT` thành link Formspree và để `FORM_ACCESS_KEY` là chuỗi rỗng `""`.
+Dòng tiêu đề tự tạo ở lần gửi đầu tiên. Link Apps Script chỉ cho phép *ghi thêm dòng*, không đọc được Sheet của bạn.
 
-**Dự phòng:** nếu chưa cấu hình hoặc mạng lỗi, học viên có thể **Copy code** / **Download** “mã kết quả” và gửi cho bạn qua WeChat/Zalo/email. Dán mã vào trang `teacher.html` để đọc kết quả.
+**Cách thay thế:** gửi về email qua Web3Forms (đặt `FORM_ACCESS_KEY`, xem chú thích trong `js/config.js`).
+
+**Dự phòng:** nếu chưa cấu hình hoặc mạng lỗi, học viên có thể **Copy code** / **Download** “mã kết quả” gửi cho bạn qua WeChat/Zalo. Dán mã vào trang `teacher.html` để đọc.
 
 ## 3. Sửa / thêm bài học
 - Bài học nằm trong `data/lessons-data.js`. Copy nguyên một khối `{ id: ..., ... }`, đổi `id`, tiêu đề, từ vựng (`vocab`: tiếng Anh, tiếng Trung, pinyin, ví dụ, emoji), hội thoại, câu trắc nghiệm (`mc`, `a` là số thứ tự đáp án đúng bắt đầu từ 0), câu điền từ (`fill`), hoạt động nói (`speaking`), câu nghe (`listen`). Bài mới tự xuất hiện trong danh sách.

@@ -65,7 +65,7 @@
       <p class="hint">Result code 结果码 (send this to your teacher if the button fails 如果按钮失败，请把它发给老师):</p>
       <textarea readonly id="codebox">${code}</textarea>
       <p><a href="lessons.html" class="btn">Start learning 开始学习 →</a></p>`;
-    const cfgOk = C.FORM_ENDPOINT && C.FORM_ACCESS_KEY !== undefined && !/PASTE_YOUR/i.test(C.FORM_ACCESS_KEY + C.FORM_ENDPOINT);
+    const cfgOk = !!C.SHEET_URL || (C.FORM_ENDPOINT && C.FORM_ACCESS_KEY !== undefined && !/PASTE_YOUR/i.test(C.FORM_ACCESS_KEY + C.FORM_ENDPOINT));
     $("#sendmsg").textContent = cfgOk ? "Press the button to send your result. 点击按钮发送成绩。" : "Auto-send is not set up yet. Please copy the code and send it to your teacher. 自动发送尚未设置，请复制结果码发给老师。";
     $("#bsend").disabled = !cfgOk;
     $("#bsend").onclick = send;
@@ -75,6 +75,11 @@
   }
   async function send() {
     const {r, payload, code} = result, b = $("#bsend"); b.disabled = true; b.textContent = "Sending… 发送中";
+    if (C.SHEET_URL) {
+      try { await fetch(C.SHEET_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({...payload, code})}); b.textContent = "✅ Sent 已发送"; }
+      catch (e) { b.disabled = false; b.textContent = "📨 Try again 重试"; alert("Could not send. Please copy the code instead. 发送失败，请复制结果码发给老师。"); }
+      return;
+    }
     const body = {access_key: C.FORM_ACCESS_KEY, subject: `Placement test: ${payload.n} – ${payload.l} (${payload.s}/${payload.m})`,
       from_name: "English Class Website", name: payload.n, contact: payload.c || "-", level: payload.l,
       score: `${payload.s}/${payload.m}`, sections: Object.entries(payload.sec).map(([k, v]) => k + " " + v).join(", "),

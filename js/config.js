@@ -12,7 +12,10 @@ window.SITE_CONFIG = {
   TEACHER_NAME: "Teacher Minh",
   SITE_TITLE: "English Class A1–A2",
 
-  // Dịch vụ nhận form. Mặc định: Web3Forms.
+  // CÁCH 1 (khuyên dùng): ghi vào Google Sheet. Dán "Web app URL" của Apps Script (xem README).
+  SHEET_URL: "",
+
+  // CÁCH 2 (tùy chọn): gửi email qua dịch vụ form. Dịch vụ nhận form. Mặc định: Web3Forms.
   FORM_ENDPOINT: "https://api.web3forms.com/submit",
   FORM_ACCESS_KEY: "PASTE_YOUR_ACCESS_KEY_HERE",   // <-- ĐỔI DÒNG NÀY
 
