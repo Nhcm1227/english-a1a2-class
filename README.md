@@ -3,7 +3,7 @@
 Web tĩnh (HTML/CSS/JS thuần, không cần cài đặt hay build). Chạy trực tiếp trên GitHub Pages.
 
 ## Có gì trong web?
-- **Trang chủ (`index.html`)**: bài thi đầu vào 30 câu (từ vựng, ngữ pháp, đọc, nghe), tự chấm điểm, gợi ý trình độ **Pre-A1 / A1 / A2**, gửi kết quả cho giáo viên.
+- **Trang chủ (`index.html`)**: bài thi đầu vào 64 câu (từ vựng, ngữ pháp, đọc hiểu, nghe và nghe-chép), phủ Pre-A1 đến B1, tự chấm, gợi ý trình độ Pre-A1 / A1 / A2 / B1, gửi kết quả cho giáo viên.
 - **Bài học (`lessons.html`)**: 5 bài mẫu (Chào hỏi, Số & giờ, Sinh hoạt hằng ngày, Đồ ăn thức uống, Gia đình & bạn bè). Mỗi bài dài **90 phút** gồm 5 giai đoạn có đồng hồ đếm giờ: Khởi động 10' → Giới thiệu từ mới 20' → Luyện tập có kiểm soát 25' → Luyện nói 20' → Ôn tập & quiz 15'.
 - Thẻ từ vựng có phát âm, bài tập nối từ / trắc nghiệm / điền từ, ghi chú cho giáo viên (tick “Show teacher notes”).
 - **Công cụ giáo viên (`teacher.html`)**: dán “mã kết quả” của học viên để xem điểm chi tiết.
@@ -31,7 +31,7 @@ Dòng tiêu đề tự tạo ở lần gửi đầu tiên. Link Apps Script ch�
 
 ## 3. Sửa / thêm bài học
 - Bài học nằm trong `data/lessons-data.js`. Copy nguyên một khối `{ id: ..., ... }`, đổi `id`, tiêu đề, từ vựng (`vocab`: tiếng Anh, tiếng Trung, pinyin, ví dụ, emoji), hội thoại, câu trắc nghiệm (`mc`, `a` là số thứ tự đáp án đúng bắt đầu từ 0), câu điền từ (`fill`), hoạt động nói (`speaking`), câu nghe (`listen`). Bài mới tự xuất hiện trong danh sách.
-- Câu hỏi bài thi đầu vào: `data/test-data.js`. Mỗi câu có `sec` (phần), `lv` (độ khó), `o` (đáp án), `a` (đáp án đúng). Ngưỡng xếp loại (Pre-A1 dưới 10, A1 từ 10, A2 từ 20 trên 30 điểm) ở cuối file đó (`LEVELS`).
+- Câu hỏi bài thi đầu vào: `data/test-data.js`. Mỗi câu có `sec` (phần), `lv` (độ khó), `o` (đáp án), `a` (đáp án đúng). Ngưỡng xếp loại (`LEVELS`, cuối file đó: đạt % tổng điểm và đúng ít nhất 50% câu của mức đó).
 - Thời gian mỗi giai đoạn: `js/lesson.js` (biến `STAGES`, mục `min`).
 - Giới hạn thời gian làm bài thi: `TEST_MINUTES` trong `js/config.js` (0 = không giới hạn).
 

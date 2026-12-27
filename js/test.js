@@ -13,8 +13,13 @@
       }
       const d = el("div", {class: "q"});
       d.append(el("div", {html: `<span class="num">${i + 1}.</span> ${q.q} <span class="zh">${q.zh}</span>`}));
-      if (q.passage) d.append(el("div", {class: "passage", html: q.passage}));
+      if (q.passage) { if (q.passage !== lastPassage) d.append(el("div", {class: "passage", html: q.passage})); else d.append(el("div", {class: "hint"}, "↑ Same text as above 同上文章")); lastPassage = q.passage; } else lastPassage = "";
       if (q.audio) d.append(el("button", {class: "btn alt sm", type: "button", onclick: () => speak(q.audio)}, "🔊 Listen 听"));
+      if (q.type === "type") {
+        const inp = el("input", {type: "text", autocomplete: "off", autocapitalize: "off", placeholder: "Type here 在这里输入", style: "margin-top:.5rem"});
+        inp.addEventListener("input", () => { ans[i] = inp.value.trim() || null; upd(); });
+        d.append(inp); box.append(d); return;
+      }
       const o = el("div", {class: "opts"});
       q.o.forEach((t, k) => o.append(el("button", {class: "opt", type: "button", onclick: e => {
         ans[i] = k; $$(".opt", o).forEach(b => b.classList.remove("sel")); e.currentTarget.classList.add("sel"); upd();
@@ -27,13 +32,17 @@
     $("#pbar").style.width = (n / T.length * 100) + "%";
     $("#pcount").textContent = `${n} / ${T.length}`;
   }
+  const norm = t => String(t || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?;]/g, "").replace(/\s+/g, " ").trim();
+  const correct = (q, a) => q.type === "type" ? (a !== null && q.a.some(x => norm(x) === norm(a))) : a === q.a;
   function score() {
-    const sec = {}; let total = 0;
+    const sec = {}, lvs = {}; let total = 0;
     T.forEach((q, i) => {
       sec[q.sec] = sec[q.sec] || {got: 0, max: 0}; sec[q.sec].max++;
-      if (ans[i] === q.a) { sec[q.sec].got++; total++; }
+      lvs[q.lv] = lvs[q.lv] || {got: 0, max: 0}; lvs[q.lv].max++;
+      if (correct(q, ans[i])) { sec[q.sec].got++; lvs[q.lv].got++; total++; }
     });
-    let lv = LEVELS[0]; LEVELS.forEach(l => { if (total >= l.min) lv = l; });
+    let lv = LEVELS[0];
+    LEVELS.forEach(l => { if (total / T.length >= l.pct && (!l.lv || (lvs[l.lv] && lvs[l.lv].got / lvs[l.lv].max >= 0.5))) lv = l; });
     return {total, max: T.length, sec, lv};
   }
   function finish(auto) {
@@ -45,7 +54,7 @@
     const r = score();
     const payload = {n: name, c: ($("#scontact").value || "").trim(), d: new Date().toISOString().slice(0, 16).replace("T", " "),
       s: r.total, m: r.max, l: r.lv.code, sec: Object.fromEntries(Object.entries(r.sec).map(([k, v]) => [k, v.got + "/" + v.max])),
-      a: ans.map(a => a === null ? "-" : "ABCD"[a]).join("")};
+      a: ans.map(a => a === null ? "-" : typeof a === "number" ? "ABCD"[a] : "[" + a + "]").join("")};
     result = {r, payload, code: b64enc(payload)};
     show();
   }
